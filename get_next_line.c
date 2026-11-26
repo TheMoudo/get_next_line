@@ -12,7 +12,19 @@
 
 #include "get_next_line.h"
 
-int	is_read_to_buff(char **saved_buffer, int fd)
+static int	calculate_next_line_size(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i] && str[i] != '\n')
+		i++;
+	if (str[i] == '\n')
+		i++;
+	return (i);
+}
+
+static int	is_read_to_buff(char **saved_buffer, int fd)
 {
 	int		found_n;
 	char	*buff;
@@ -44,25 +56,19 @@ char	*get_next_line(int fd)
 {
 	static char		*saved_buffer = NULL;
 	char			*next_line;
-	int				i;
-	int				found_n;
+	int				next_line_size;
 	char			*temp;
 
 	if (fd < 0 || BUFFER_SIZE < 1)
 		return (NULL);
-	found_n = search_new_line(saved_buffer);
-	if (!found_n && !is_read_to_buff(&saved_buffer, fd))
+	if (!search_new_line(saved_buffer) && !is_read_to_buff(&saved_buffer, fd))
 		return (free(saved_buffer), NULL);
-	i = 0;
-	while (saved_buffer[i] && saved_buffer[i] != '\n')
-		i++;
-	if (saved_buffer[i] == '\n')
-		i++;
-	next_line = malloc(sizeof(char) * (i + 1));
+	next_line_size = calculate_next_line_size(saved_buffer);
+	next_line = malloc(sizeof(char) * (next_line_size + 1));
 	if (!next_line)
 		return (NULL);
-	str_cpy(next_line, saved_buffer, i);
-	temp = str_dup(saved_buffer + i);
+	str_cpy(next_line, saved_buffer, next_line_size);
+	temp = str_dup(saved_buffer + next_line_size);
 	free(saved_buffer);
 	saved_buffer = temp;
 	if (saved_buffer[0] == '\0')
