@@ -6,7 +6,7 @@
 /*   By: mzbair <mzbair@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 18:35:59 by mzbair            #+#    #+#             */
-/*   Updated: 2026/11/24 18:27:05 by mzbair           ###   ########.fr       */
+/*   Updated: 2026/11/24 19:07:00 by mzbair           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	str_cpy(char *dest, char *src, int size)
 	dest[i] = '\0';
 }
 
-int		search_new_line(char *str)
+int	search_new_line(char *str)
 {
 	int	i;
 
@@ -66,22 +66,20 @@ char	*str_join(char *s1, char *s2)
 	join = malloc(sizeof(char) * (s1_len + s2_len + 1));
 	if (!join)
 		return (NULL);
-	str_cpy(join,s1,s1_len);
+	str_cpy(join, s1, s1_len);
 	str_cpy(join + s1_len, s2, s2_len);
-	free (s1);
 	return (join);
 }
 
-char	*str_dup(char *str, int index)
+char	*str_dup(char *str)
 {
 	char	*dup;
 	int		s_len;
 
-	s_len =  str_len(str + index);
+	s_len = str_len(str);
 	dup = malloc(sizeof(char) * (s_len + 1));
 	if (!dup)
 		return (NULL);
-	str_cpy(dup, str + index, s_len);
-	free(str);
+	str_cpy(dup, str, s_len);
 	return (dup);
 }
