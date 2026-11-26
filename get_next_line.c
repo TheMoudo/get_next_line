@@ -43,13 +43,14 @@ static int	is_read_to_buff(char **saved_buffer, int fd)
 		buff[reading_value] = '\0';
 		found_n = search_new_line(buff);
 		temp = str_join(*saved_buffer, buff);
+		if (!temp)
+			return (free(buff), 0);
 		free(*saved_buffer);
 		*saved_buffer = temp;
 	}
-	free(buff);
 	if (!*saved_buffer || reading_value == -1)
-		return (0);
-	return (1);
+		return (free(buff), 0);
+	return (free(buff), 1);
 }
 
 char	*get_next_line(int fd)
@@ -70,6 +71,8 @@ char	*get_next_line(int fd)
 	str_cpy(next_line, saved_buffer, next_line_size);
 	temp = str_dup(saved_buffer + next_line_size);
 	free(saved_buffer);
+	if (!temp)
+		return (NULL);
 	saved_buffer = temp;
 	if (saved_buffer[0] == '\0')
 	{
