@@ -6,7 +6,7 @@
 /*   By: mzbair <mzbair@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:27:40 by mzbair            #+#    #+#             */
-/*   Updated: 2026/11/27 11:53:46 by mzbair           ###   ########.fr       */
+/*   Updated: 2026/11/27 13:23:31 by mzbair           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	calculate_next_line_size(char *str)
 	return (i);
 }
 
-static int	is_read_to_buff(char **saved_buffer, int fd)
+static int	read_buff(char **saved_buffer, int fd)
 {
 	int		found_n;
 	char	*buff;
@@ -41,7 +41,7 @@ static int	is_read_to_buff(char **saved_buffer, int fd)
 		if (reading_value <= 0)
 			break ;
 		buff[reading_value] = '\0';
-		found_n = search_new_line(buff);
+		found_n = search_nline(buff);
 		temp = str_join(*saved_buffer, buff);
 		if (!temp)
 			return (free(buff), 0);
@@ -62,7 +62,7 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE < 1 || fd > OPEN_MAX)
 		return (NULL);
-	if (!search_new_line(saved_buffers[fd]) && !is_read_to_buff(&saved_buffers[fd], fd))
+	if (!search_nline(saved_buffers[fd]) && !read_buff(&saved_buffers[fd], fd))
 		return (free(saved_buffers[fd]), NULL);
 	next_line_size = calculate_next_line_size(saved_buffers[fd]);
 	next_line = malloc(sizeof(char) * (next_line_size + 1));

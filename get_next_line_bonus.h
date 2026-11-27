@@ -6,7 +6,7 @@
 /*   By: mzbair <mzbair@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:02:55 by mzbair            #+#    #+#             */
-/*   Updated: 2026/11/27 12:00:50 by mzbair           ###   ########.fr       */
+/*   Updated: 2026/11/27 13:23:09 by mzbair           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 # include <stdlib.h>
 
 char	*get_next_line(int fd);
-int		search_new_line(char *str);
+int		search_nline(char *str);
 char	*str_join(char *s1, char *s2);
 char	*str_dup(char *str);
 void	str_cpy(char *dest, char *src, int size);

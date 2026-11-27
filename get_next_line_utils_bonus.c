@@ -6,7 +6,7 @@
 /*   By: mzbair <mzbair@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:51:03 by mzbair            #+#    #+#             */
-/*   Updated: 2026/11/27 11:51:46 by mzbair           ###   ########.fr       */
+/*   Updated: 2026/11/27 13:23:51 by mzbair           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	str_cpy(char *dest, char *src, int size)
 	dest[i] = '\0';
 }
 
-int	search_new_line(char *str)
+int	search_nline(char *str)
 {
 	int	i;
 
