@@ -6,7 +6,7 @@
 /*   By: mzbair <mzbair@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 11:55:06 by mzbair            #+#    #+#             */
-/*   Updated: 2026/11/24 19:06:06 by mzbair           ###   ########.fr       */
+/*   Updated: 2026/11/27 11:28:24 by mzbair           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static int	is_read_to_buff(char **saved_buffer, int fd)
 
 char	*get_next_line(int fd)
 {
-	static char		*saved_buffer = NULL;
+	static char		*saved_buffer;
 	char			*next_line;
 	int				next_line_size;
 	char			*temp;
