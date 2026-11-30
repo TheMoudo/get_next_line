@@ -13,8 +13,12 @@
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
 
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdint.h>
+
 # ifdef BUFFER_SIZE
-#  if BUFFER_SIZE < 0
+#  if BUFFER_SIZE < 0 || BUFFER_SIZE >= PTRDIFF_MAX
 #   undef BUFFER_SIZE
 #   define BUFFER_SIZE 0
 #  endif
@@ -23,9 +27,6 @@
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 3
 # endif
-
-# include <unistd.h>
-# include <stdlib.h>
 
 char	*get_next_line(int fd);
 int		search_new_line(char *str);

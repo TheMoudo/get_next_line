@@ -32,7 +32,7 @@ static int	read_buff(char **saved_buffer, int fd)
 	char	*temp;
 
 	found_n = 0;
-	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buff)
 		return (0);
 	while (!found_n)

@@ -13,6 +13,17 @@
 #ifndef GET_NEXT_LINE_BONUS_H
 # define GET_NEXT_LINE_BONUS_H
 
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdint.h>
+
+# ifdef BUFFER_SIZE
+#  if BUFFER_SIZE < 0 || BUFFER_SIZE >= PTRDIFF_MAX
+#   undef BUFFER_SIZE
+#   define BUFFER_SIZE 0
+#  endif
+# endif
+
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 3
 # endif
@@ -20,9 +31,6 @@
 # ifndef OPEN_MAX
 #  define OPEN_MAX 1024
 # endif
-
-# include <unistd.h>
-# include <stdlib.h>
 
 char	*get_next_line(int fd);
 int		search_nline(char *str);
