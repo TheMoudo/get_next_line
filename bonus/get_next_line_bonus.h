@@ -32,6 +32,11 @@
 #  define OPEN_MAX 1024
 # endif
 
+# if OPEN_MAX < 0
+#  undef OPEN_MAX
+#  define OPEN_MAX 0
+# endif
+
 char	*get_next_line(int fd);
 int		search_nline(char *str);
 char	*str_join(char *s1, char *s2);

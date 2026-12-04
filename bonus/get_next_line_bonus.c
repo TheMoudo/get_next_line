@@ -60,7 +60,7 @@ char	*get_next_line(int fd)
 	int				next_line_size;
 	char			*temp;
 
-	if (fd < 0 || BUFFER_SIZE < 1 || fd > OPEN_MAX)
+	if (fd < 0 || BUFFER_SIZE < 1 || fd > OPEN_MAX || OPEN_MAX <= 0)
 		return (NULL);
 	if (!search_nline(saved_buffers[fd]) && !read_buff(&saved_buffers[fd], fd))
 		return (free(saved_buffers[fd]), NULL);
